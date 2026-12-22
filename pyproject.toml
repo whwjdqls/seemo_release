@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seemo"
+version = "0.1.0"
+description = "See as I Move, Move as I See: World Modeling with Human Motion"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3", "torch>=2.6", "av>=14", "pillow>=10", "PyYAML>=6"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+fit = ["smplx==0.1.28", "py-soma-x==0.1.0", "warp-lang==1.13.0"]
+aria = ["projectaria-tools==1.7.1", "tqdm>=4.66"]
+
+[project.scripts]
+seemo = "seemo.infer:main"
+seemo-prepare = "data_processing.prepare:main"
+
+[tool.setuptools]
+packages = ["seemo", "data_processing"]
+
+[tool.setuptools.package-data]
+seemo = ["assets/*.json", "assets/*.npy"]
+data_processing = ["splits/*.json", "splits/*.json.gz"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
